@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#17120d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="三人象棋">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>三人象棋</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <section class="screen active" id="screenHome">
+    <div class="home-card">
+      <div class="logo">三人象棋</div>
+      <div class="logo-sub">魏 · 蜀 · 吴</div>
+      <p class="tagline">将死一方，收编其全部棋子</p>
+
+      <button class="btn primary" id="btnSolo">单机开局</button>
+      <button class="btn" id="btnAi">人机对战（我执魏）</button>
+      <button class="btn" id="btnCreateRoom">创建房间</button>
+
+      <div class="join-row">
+        <input id="roomInput" maxlength="4" autocapitalize="characters"
+               placeholder="输入房间号" aria-label="房间号">
+        <button class="btn" id="btnJoinRoom">加入</button>
+      </div>
+
+      <details class="server-box">
+        <summary>联机服务地址</summary>
+        <div class="server-row">
+          <input id="serverInput" placeholder="ws://192.168.1.8:8080" aria-label="联机服务地址">
+          <button class="btn small" id="btnSaveServer">保存</button>
+        </div>
+        <p class="hint">同学不在身边时，把 server 部署到公网后填公网地址。</p>
+      </details>
+
+      <p class="hint" id="homeHint">单机可直接开始；联机需要先启动 server。</p>
+    </div>
+  </section>
+
+  <!-- 对局 -->
+  <section class="screen" id="screenGame">
+    <header class="topbar">
+      <button class="icon-btn" id="btnBack" aria-label="返回">←</button>
+      <div class="turn" id="turnTitle">—</div>
+      <button class="icon-btn" id="btnRules" aria-label="规则">?</button>
+    </header>
+
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 720 720" role="img" aria-label="三人象棋棋盘"></svg>
+    </div>
+
+    <div class="bottom">
+      <div class="badges" id="badges"></div>
+      <div class="score-strip" id="scoreStrip"></div>
+      <div class="btns">
+        <button class="btn small" id="btnUndo">悔棋</button>
+        <button class="btn small" id="btnRestart">重开</button>
+        <button class="btn small" id="btnLog">记录</button>
+      </div>
+    </div>
+
+    <div class="log-drawer" id="logDrawer">
+      <div class="log-head">
+        <span>行棋记录</span>
+        <button class="icon-btn" id="btnCloseLog">×</button>
+      </div>
+      <div id="logList"></div>
+    </div>
+  </section>
+
+  <!-- 房间 -->
+  <section class="screen" id="screenRoom">
+    <header class="topbar">
+      <button class="icon-btn" id="btnLeaveRoom" aria-label="离开">←</button>
+      <div class="turn">联机房间</div>
+      <div style="width:40px"></div>
+    </header>
+    <div class="room-body">
+      <div class="room-code-label">房间号</div>
+      <div class="room-code" id="roomCode">----</div>
+      <p class="hint" id="roomHint">把房间号发给两位同学</p>
+      <div class="players" id="players"></div>
+      <button class="btn primary" id="btnStartOnline" disabled>开始对局</button>
+      <button class="btn" id="btnAddBot">加一个电脑补位</button>
+      <button class="btn" id="btnLeaveRoom2">离开房间</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/net.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

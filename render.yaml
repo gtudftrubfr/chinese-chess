@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: xiangqi-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.js
+    plan: free
+    healthCheckPath: /
